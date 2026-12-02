@@ -31,6 +31,8 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden}
+/* 노트북 틀 경첩(.hinge)이 좌우로 4% 나와 820~1040px 폭에서 옆으로 12px 밀렸다 — 칸 가장자리에서 자른다(clip은 sticky를 안 깬다) */
+section{overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 .wrap{width:100%;max-width:1080px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
@@ -299,7 +301,7 @@ a{color:inherit;text-decoration:none}
 .cta .verse{margin-top:40px;font-family:var(--font-serif);color:var(--muted);font-size:15px}
 footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-block:26px;background:#f3effa}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px}
-footer .fc a{color:var(--fg);font-weight:600}
+footer .fc a,footer .fc b{color:var(--fg);font-weight:600}
 footer a:hover{color:var(--fg)}
 
 /* ===== 실제 화면 캡처 ===== */
@@ -311,6 +313,7 @@ footer a:hover{color:var(--fg)}
 
 /* ===== 단상·안내판 ===== */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+#pulpit .split+.duo{margin-top:clamp(32px,4.5vw,56px)}
 .duo .d{background:var(--bg-alt);border-radius:var(--radius);padding:clamp(24px,3vw,36px);min-width:0}
 .duo .d h4{margin:0 0 8px;font-size:21px;font-weight:700;letter-spacing:-.01em}
 .duo .d p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
@@ -391,24 +394,77 @@ footer a:hover{color:var(--fg)}
 .rec .r .t{font-weight:700;font-size:15px;color:var(--fg)}
 .rec .r .d{font-size:12.5px;color:var(--muted);margin-top:3px}
 .rec .r mark{background:#fde68a;color:#5b4300;padding:1px 5px;border-radius:4px}
-/* 올인원: 목사님 · Elovate · 성도 */
-.aio{display:grid;grid-template-columns:1fr 240px 1fr;gap:20px;align-items:center;margin-top:clamp(36px,5vw,56px);text-align:left}
-.aio .col{background:#fff;border-radius:22px;padding:28px 28px 30px;border:1px solid var(--line);border-top:4px solid var(--accent);box-shadow:0 10px 30px rgba(40,20,70,.06)}
-.aio .col.m{border-top-color:#16a34a}
-.aio .col h4{margin:0 0 18px;font-size:19px;font-weight:700}
-.aio .col h4 small{font-size:14px;font-weight:500;color:var(--muted);margin-left:6px}
-.aio .col ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.aio .col li{display:flex;gap:12px;font-size:16px;color:var(--fg);line-height:1.45}
-.aio .col li::before{content:'✓';color:var(--accent);font-weight:700}
-.aio .col.m li::before{color:#16a34a}
-.aio .hub{text-align:center}
-.aio .orb{width:120px;height:120px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--font-eng);font-weight:700;letter-spacing:.06em;font-size:15px;background:radial-gradient(circle at 30% 25%,#9b5fd6,#5b2d91 55%,#2e3a9a);box-shadow:0 0 0 14px rgba(123,77,192,.08),0 0 0 30px rgba(123,77,192,.04),0 18px 40px rgba(60,30,120,.3)}
-.aio .hub small{font-size:13px;color:var(--muted);line-height:1.6;display:block}
-.aio-tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:32px}
-.aio-tags span{padding:10px 20px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--accent);font-weight:700;font-size:14px}
-@media(max-width:860px){.aio{grid-template-columns:1fr}.aio .hub{order:-1}}
+/* 플랫폼 지도: 예배 전 · 예배 중 · 예배 후, 스튜디오, 성도 */
+.plat{background:radial-gradient(900px 420px at 50% 0%,rgba(107,63,160,.07),transparent 70%),#fff}
+.pmap{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:left}
+.pmap .stg{display:flex;flex-direction:column;gap:12px;min-width:0;position:relative}
+.pmap{position:relative}
+.pmap::before{content:'';position:absolute;top:19px;left:16.6%;right:16.6%;height:2px;border-radius:2px;background:linear-gradient(90deg,#c9b6f2,#8b5cf6 50%,#2F6BFF);opacity:.45}
+.pmap .sh{align-self:center;display:inline-flex;align-items:baseline;gap:8px;padding:8px 18px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 20px rgba(40,20,70,.06);position:relative;z-index:1}
+.pmap .sh b,.pmap .zh b{font-size:16px;font-weight:800;color:var(--fg)}
+.pmap .sh span,.pmap .zh span{font-family:var(--font-eng);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pmap .sh.live{background:linear-gradient(135deg,#8b5cf6,#2F6BFF);border-color:transparent}
+.pmap .sh.live b,.pmap .sh.live span{color:#fff}
+.pc{display:block;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 22px 20px;min-width:0;color:var(--fg);transition:transform .3s,box-shadow .3s}
+a.pc:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(40,20,70,.1)}
+.pc h4{margin:0;font-family:var(--font-eng);font-size:18px;font-weight:700;line-height:1.3;letter-spacing:-.005em}
+.pc h4 em{display:block;margin-bottom:4px;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.pc p{margin:6px 0 0;font-size:15px;color:var(--muted);line-height:1.5}
+.pc.main{border-color:rgba(107,63,160,.24);box-shadow:0 14px 36px rgba(60,30,120,.08)}
+/* Elovate Core — 제품 밑에 깔린 하나의 핵심 시스템. 띠 안 세 칸을 위 세 단계 칸과 같은 격자로 맞춰
+   Live Engine은 예배 중 아래, Voice Engine은 예배 후 아래에 선다(한 Core가 자리마다 제 일을 한다) */
+.corebar{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px;border-radius:24px;color:var(--fg);
+  border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#c9b6f2,#8b5cf6 50%,#2F6BFF) border-box;
+  box-shadow:0 18px 44px rgba(60,30,120,.10);transition:transform .3s,box-shadow .3s}
+a.corebar:hover{transform:translateY(-3px);box-shadow:0 24px 54px rgba(60,30,120,.14)}
+.corebar .cb-h{padding:22px 10px 22px 24px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.corebar .cb-h small{font-family:var(--font-eng);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.corebar .cb-h b{margin-top:6px;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.corebar .cb-h span{margin-top:6px;font-size:14px;color:var(--muted);line-height:1.55}
+.corebar .eng{margin:10px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#f6f1ff,#eef3ff);min-width:0}
+.corebar .eng b{display:block;margin-top:0;font-family:var(--font-eng);font-size:17px;font-weight:700;color:#3A2268;letter-spacing:-.005em}
+.corebar .eng span{display:block;margin-top:4px;font-size:14px;color:var(--muted);line-height:1.5}
+.pmap .zone{background:var(--bg-alt);border-radius:24px;padding:20px;min-width:0;margin-top:8px}
+.pmap .zone.studio{grid-column:span 2}
+.pmap .zh{display:flex;align-items:baseline;gap:8px;margin:2px 4px 14px}
+.pmap .grid4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pc.sm{padding:18px 18px 16px}
+.pc.sm h4{font-size:16px}
+.pc .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pc .tags span{padding:5px 11px;border-radius:999px;background:#f3effa;color:var(--accent);font-size:13px;font-weight:600}
+.pmap .pf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;padding:0 4px}
+.pmap .pf small{font-family:var(--font-eng);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);flex-basis:100%;margin:0 0 2px}
+.pmap .pf span{padding:5px 10px;border-radius:8px;background:#fff;border:1px solid var(--line);font-family:var(--font-eng);font-size:12px;font-weight:600;color:var(--fg)}
+@media(max-width:860px){.pmap{grid-template-columns:1fr}.pmap::before{display:none}.pmap .sh{align-self:flex-start}.pmap .zone.studio{grid-column:auto}.corebar{grid-template-columns:1fr;gap:0}.corebar .cb-h{padding:22px 22px 6px}.corebar .eng{margin:8px 12px 0}.corebar .eng:last-child{margin-bottom:12px}}
+@media(max-width:520px){.pmap .grid4{grid-template-columns:1fr}}
+/* 엔진 두 개: Live Engine · Voice Engine */
+.cores{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:860px;margin:clamp(32px,4vw,48px) auto 0;text-align:left}
+.core-c{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:26px 26px 24px;min-width:0}
+.core-c .ct{margin:0;font-family:var(--font-eng);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.core-c h3{margin:8px 0 0;font-family:var(--font-eng);font-size:22px;font-weight:700;color:#3A2268;letter-spacing:-.005em}
+.core-c .d{margin:10px 0 0;font-size:15px;line-height:1.6;color:var(--muted)}
+.core-c .kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.core-c .kw span{padding:5px 11px;border-radius:999px;background:#f3effa;color:var(--accent);font-size:13px;font-weight:600}
+.core-c{display:flex;flex-direction:column}
+.core-c .kw{margin-top:auto;padding-top:14px}
+.vcmd{margin:16px 0 0;padding:14px 16px 12px;border-radius:16px;background:linear-gradient(135deg,#f6f1ff,#eef3ff)}
+.vcmd .vh{margin:0 0 8px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#3A2268;letter-spacing:.02em}
+.vcmd .vh i{width:8px;height:8px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.5);animation:vcpulse 1.8s infinite}
+@keyframes vcpulse{70%{box-shadow:0 0 0 7px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
+@media(prefers-reduced-motion:reduce){.vcmd .vh i{animation:none}}
+.vcmd ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.vcmd li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px dashed rgba(58,34,104,.12);font-size:14px;min-width:0}
+.vcmd li:first-child{border-top:0}
+.vcmd q{flex:1;min-width:0;color:var(--fg);quotes:'「' '」'}
+.vcmd b{flex:none;position:relative;padding:3px 10px 3px 22px;border-radius:999px;background:#fff;color:var(--accent);font-size:12.5px;font-weight:700}
+.vcmd b::before{content:'→';position:absolute;left:9px;top:50%;transform:translateY(-52%);font-weight:600;color:#8b5cf6}
+.vcmd .vn{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.vcmd ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.vcmd li em{flex:none;min-width:64px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--accent)}
+.vcmd li span{flex:1;min-width:0;color:var(--fg)}
+.vlearn .vh i{background:#8b5cf6;box-shadow:none;animation:none}
+@media(max-width:760px){.cores{grid-template-columns:1fr}}
 /* 준비 중 표시 · Sermon-Flow 타일(설교 작성 화면의 따뜻한 바탕에 맞춤) */
-.soon{display:inline-block;margin-left:8px;padding:3px 10px 2px;border-radius:999px;background:rgba(154,107,46,.1);border:1px solid rgba(154,107,46,.32);color:var(--gold);font-family:var(--font-body);font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:none;vertical-align:2px}
 .tile.warm{background:linear-gradient(180deg,#f8f2ea 0%,#f5f5f7 100%)}
 .tile.warm .scr.img{aspect-ratio:16/10}
 .tile.warm .scr.img img{height:100%;object-fit:cover;object-position:top}
@@ -451,12 +507,12 @@ footer a:hover{color:var(--fg)}
   <div class="wrap">
     <a class="brand" href="#top"><span class="emark" role="img" aria-label="ELOVATE"><span class="u">E</span><span class="u">L</span><span class="u">O</span><span class="d">H</span><span class="d">I</span><span class="d">M</span><span></span><span class="d">E</span><span class="d">L</span><span class="d">E</span><span class="l">V</span><span class="l">A</span><span class="l">T</span><span class="l">E</span></span></a>
     <nav class="nav-links">
+      <a href="#platform">플랫폼</a>
       <a href="#engine">엔진</a>
       <a href="#live">Worship‑Flow Live</a>
       <a href="#flow">Worship‑Flow</a>
       <a href="#qt">QT‑Flow</a>
       <a href="#sermon">Sermon‑Flow</a>
-      <a href="#platform">통합</a>
       <a href="#why">왜 Elovate</a>
       <a class="nav-cta" href="#contact">도입 문의</a>
     </nav>
@@ -471,7 +527,7 @@ footer a:hover{color:var(--fg)}
     <h1 class="h-xl">목회에 집중하세요.<br><span class="grad">나머지는 Elovate가 합니다.</span></h1>
     <p class="lead">설교 준비부터 예배 진행, 말씀 영상과 매일 묵상까지.<br>목사님 곁에서 조용히 섬기는 AI 목회 어시스턴트입니다.</p>
     <div class="links">
-      <a class="btn" href="#products">제품 살펴보기</a>
+      <a class="btn" href="#platform">제품 살펴보기</a>
       <a class="btn ghost" href="#contact">도입 문의하기</a>
     </div>
     <div class="hero-stage" id="heroStage">
@@ -488,13 +544,84 @@ footer a:hover{color:var(--fg)}
   </div>
 </section>
 
+<!-- ===== 플랫폼 지도 ===== -->
+<section class="band plat" id="platform">
+  <div class="wrap wide">
+    <div class="center rv">
+      <p class="eyebrow">One Platform</p>
+      <h2 class="h-l">예배 전부터 성도의 한 주까지,<br><span class="grad">Elovate 하나로.</span></h2>
+      <p class="lead" style="margin-top:18px">설교를 준비하는 자리, 예배를 드리는 자리, 말씀을 나누는 자리, 성도님이 말씀을 펴는 자리까지. 교회의 한 주를 Elovate가 하나로 잇습니다.</p>
+    </div>
+    <div class="pmap">
+      <div class="stg rv">
+        <div class="sh"><b>예배 전</b><span>Before</span></div>
+        <a class="pc" href="#sermon"><h4><em>Elovate</em>Sermon‑Flow</h4><p>설교안 · 주보 작성</p></a>
+      </div>
+      <div class="stg rv d1">
+        <div class="sh live"><b>예배 중</b><span>Live</span></div>
+        <a class="pc main" href="#live"><h4><em>Elovate</em>Worship‑Flow Live</h4><p>실시간 예배 방송 시스템</p></a>
+        <div class="pc"><h4><em>Elovate</em>Harmony</h4><p>찬양 반주 시스템</p></div>
+      </div>
+      <div class="stg rv d2">
+        <div class="sh"><b>예배 후</b><span>After</span></div>
+        <a class="pc main" href="#flow"><h4><em>Elovate</em>Worship‑Flow</h4><p>설교 제작 시스템</p></a>
+        <a class="pc" href="#qt"><h4><em>Elovate</em>QT‑Flow</h4><p>QT 제작 시스템</p></a>
+      </div>
+      <a class="corebar rv" href="#engine">
+        <div class="cb-h"><small>★ Elovate Core</small><b>핵심 인텔리전스 시스템</b><span>예배 중에도, 예배 후에도 목사님의 음성을 듣고 배웁니다.</span></div>
+        <div class="eng"><b>Elovate Live Engine</b><span>실시간 음성 명령 제어</span></div>
+        <div class="eng"><b>Elovate Voice Engine</b><span>목사님 설교 패턴 학습 · 음성학습 (말투, 유사어, 사투리 학습)</span></div>
+      </a>
+      <div class="zone studio rv">
+        <div class="zh"><b>스튜디오</b><span>Studio</span></div>
+        <div class="grid4">
+          <div class="pc sm"><h4><em>Elovate</em>Audiobook Studio</h4><p>성경 나레이션 제작</p></div>
+          <div class="pc sm"><h4><em>Elovate</em>Praise Studio</h4><p>찬양 제작 시스템</p></div>
+          <div class="pc sm"><h4><em>Elovate</em>Canvas</h4><p>이미지 편집 시스템</p></div>
+          <div class="pc sm"><h4><em>Elovate</em>Bible Archive</h4><p>성경 구절별 이미지 보관소</p></div>
+        </div>
+      </div>
+      <div class="zone rv d1">
+        <div class="zh"><b>성도</b><span>Members</span></div>
+        <div class="pc"><h4><em>Elovate</em>Wiki</h4><p>신앙백과사전</p><div class="tags"><span>성경공부</span><span>예배</span><span>찬송</span><span>QT 묵상</span></div></div>
+        <div class="pf"><small>Platforms</small><span>WEB</span><span>Android</span><span>iOS</span><span>Mac</span><span>Windows</span></div>
+      </div>
+    </div>
+    <p class="body center" style="margin-top:40px">교회에 필요한 시스템은 맞춤으로 더하고, 한 걸음씩 함께 넓혀 갑니다.</p>
+  </div>
+</section>
+
 <!-- ===== 엔진 ===== -->
 <section class="band alt" id="engine">
   <div class="wrap">
     <div class="center rv">
       <p class="eyebrow">Elovate Intelligence</p>
       <h2 class="h-l">교회에 맞게 스스로 배우는<br><span class="grad">Elovate 핵심 인텔리전트 시스템.</span></h2>
-      <p class="lead" style="margin-top:18px">설교 음성에서 성경 주소를 알아듣고, 목사님의 말투와 교회의 예배 순서를 스스로 배웁니다. 한국 교회 강단의 말투로 66권을 익혔고, 설교를 거듭할수록 우리 교회에 맞게 더 정확해집니다.</p>
+      <p class="lead" style="margin-top:18px">Elovate의 중심에는 핵심 인텔리전스, Elovate Core가 있습니다. 예배 중에는 Live Engine이 목사님의 말씀 한마디로 예배를 움직이고, 예배 후에는 Voice Engine이 설교를 글로 옮기며 목사님의 설교 패턴을 배웁니다. 한국 교회 강단의 말투로 66권을 익혔고, 설교를 거듭할수록 우리 교회에 맞게 더 정확해집니다.</p>
+    </div>
+    <div class="cores">
+      <div class="core-c rv"><p class="ct">★ Elovate Core</p><h3>Elovate Live Engine</h3><p class="d">본문을 부르시면 성경 주소를 알아듣고, 읽으시는 줄을 따라갑니다. 단상에서 하시는 말씀 한마디로 회중 화면과 찬양 반주가 넘어가, 단추를 누르지 않으셔도 예배가 이어집니다.</p>
+        <div class="vcmd"><p class="vh"><i></i>실시간 음성 명령</p>
+          <ul>
+            <li><q>사도신경으로 신앙고백하겠습니다</q><b>사도신경</b></li>
+            <li><q>주기도문 읽겠습니다</q><b>주기도문</b></li>
+            <li><q>찬양 부르겠습니다</q><b>찬양 반주 화면</b></li>
+            <li><q>예배 시작하겠습니다</q><b>예배 화면</b></li>
+            <li><q>아멘</q><b>낭독 표시 거둠</b></li>
+          </ul>
+          <p class="vn">교회마다 쓰시는 말로 찬송 걸기 · 연주 · 화면 순서도 등록하실 수 있습니다.</p>
+        </div>
+        <div class="kw"><span>실시간 음성 명령</span><span>성경 주소 인식</span><span>낭독 따라가기</span><span>교회별 호출 명령</span></div></div>
+      <div class="core-c rv d1"><p class="ct">★ Elovate Core</p><h3>Elovate Voice Engine</h3><p class="d">설교 음성을 글로 옮겨 자막과 기록의 바탕이 됩니다. 목사님의 설교 패턴과 말투, 비슷하게 들리는 말, 지역 사투리까지 배워 설교를 거듭할수록 더 정확해집니다.</p>
+        <div class="vcmd vlearn"><p class="vh"><i></i>설교를 거듭할수록</p>
+          <ol>
+            <li><em>기록</em><span>설교 음성을 글로 옮깁니다</span></li>
+            <li><em>배움</em><span>설교 패턴과 말투, 잘못 들린 말, 사투리를 찾아 익힙니다</span></li>
+            <li><em>다음 예배</em><span>배운 말을 Live Engine이 바로 알아듣습니다</span></li>
+          </ol>
+          <p class="vn">한 번 잘못 들린 말에 흔들리지 않도록, 여러 설교에서 거듭 확인된 말만 배웁니다.</p>
+        </div>
+        <div class="kw"><span>목사님 설교 패턴 학습</span><span>음성학습</span><span>말투 학습</span><span>유사어 학습</span><span>사투리 학습</span></div></div>
     </div>
     <div class="trans rv" id="trans"><span class="lbl">LIVE TRANSCRIPT</span><span class="t" id="transText"></span><span class="cur"></span></div>
     <div class="cases">
@@ -540,11 +667,11 @@ footer a:hover{color:var(--fg)}
         <div class="vis"><div class="phone"><div class="notch"></div><div class="scr"><img src="img/qt-ko.jpg" alt="QT-Flow 오늘의 QT 쇼츠 화면: 교만을 꺾으시고 다시 살리시는 하나님, 다니엘 4장" width="640" height="1138"></div></div></div>
       </a>
       <a class="tile full warm rv" href="#sermon">
-        <p class="eyebrow">Sermon‑Flow <span class="soon">준비 중</span></p>
+        <p class="eyebrow">Sermon‑Flow</p>
         <h3 class="h-m">설교를 쓰시면,<br>예배 화면이 함께 준비됩니다.</h3>
-        <p class="lead">대지와 구절을 넣으며 쓰시면 성경 본문은 개역개정으로 채워지고, 다 쓰신 원고는 단추 하나로 예배 화면에 전해집니다.</p>
+        <p class="lead">구분과 구절을 넣으며 쓰시면 성경 본문은 개역개정으로 채워지고, 쓰신 구절 옆에 해설이 펼쳐집니다. 다 쓰신 설교는 예배 화면과 스피치뷰로 그대로 이어집니다.</p>
         <div class="links"><span class="more">자세히 보기</span></div>
-        <div class="vis"><div class="mac"><div class="lid"><div class="scr img"><img src="img/sermon-flow.jpg" alt="Sermon-Flow 설교 작성 화면: 왼쪽 목차, 위에 예배 날짜와 설교 제목과 본문, 아래 대지와 개역개정 구절" width="2000" height="1469" loading="lazy"></div></div><div class="hinge"></div><div class="foot"></div></div></div>
+        <div class="vis"><div class="mac"><div class="lid"><div class="scr img"><img src="img/sermon-flow.jpg" alt="Sermon-Flow 설교 작성 화면: 왼쪽 목차, 다니엘서 강해 3장 원고에 구분과 개역개정 구절, 자막으로 고른 문장, 오른쪽에 18절 해설과 관련 구절" width="2000" height="1250" loading="lazy"></div></div><div class="hinge"></div><div class="foot"></div></div></div>
       </a>
     </div>
   </div>
@@ -566,15 +693,11 @@ footer a:hover{color:var(--fg)}
         <div class="tv" id="liveTv">
           <!-- 0 찬송: 반주기 화면이 회중 화면에 그대로 -->
           <div class="sela show" data-l="0"><img src="img/hymn.jpg" alt="반주기 화면이 회중 화면에 그대로 오른 모습"></div>
-          <!-- 1·2 본문 -->
+          <!-- 1~4 본문 -->
           <div class="lv" data-l="1">
             <div class="ref">다니엘 <span class="sub">(다니엘 3장 16절-18절)</span></div><div class="vb"><div class="in" id="liveLines"><p><span class="lbl">3 : 16</span><span class="ln"><i>사드락과 메삭과 아벳느고가</i><i>왕에게 대답하여 이르되</i><i>느부갓네살이여 우리가</i><i>이 일에 대하여</i><i>왕에게 대답할 필요가 없나이다</i></span></p><p><span class="lbl">3 : 17</span><span class="ln"><i>왕이여 우리가 섬기는 하나님이</i><i>계시다면 우리를</i><i>맹렬히 타는 풀무불 가운데에서</i><i>능히 건져내시겠고</i><i>왕의 손에서도 건져내시리이다</i></span></p><p><span class="lbl">3 : 18</span><span class="ln"><i>그렇게 하지 아니하실지라도</i><i>왕이여 우리가 왕의 신들을</i><i>섬기지도 아니하고</i><i>왕이 세우신 금 신상에게</i><i>절하지도 아니할 줄을 아옵소서</i></span></p></div></div>
-          </div>
-          <!-- 3 설교: 제목 화면 + 대지 띠 -->
-          <div class="lv title" data-l="3">
-            <div class="t">그렇게 하지 아니하실지라도</div>
-            <div class="r">다니엘 3장 16절-18절</div>
-            <div class="key" id="liveKey"><span class="lab">세 친구의 고백</span><span class="txt">건지지 아니하실지라도 섬기겠다는 이 고백은,</span></div>
+            <!-- 4 설교 자막: 구절은 그대로 두고 그 위에 카드만 -->
+            <div class="key" id="liveKey"><span class="lab">그렇게 하지 아니하실지라도</span><span class="txt">건져 주시지 않으셔도 하나님만 섬기겠다는 고백,</span></div>
           </div>
         </div>
       </div>
@@ -582,8 +705,8 @@ footer a:hover{color:var(--fg)}
         <div class="cap show" data-c="0"><h3 class="h-s">찬송을 부르시면, 반주기가 준비됩니다.</h3><p class="body">찬송 제목 한마디에 반주기로 곡이 전해지고, 반주기 화면이 회중 화면에 그대로 오릅니다.</p></div>
         <div class="cap" data-c="1"><h3 class="h-s">본문을 부르시면, 말씀이 오릅니다.</h3><p class="body">책 이름을 흘려 말씀하셔도, "16절에서 18절"처럼 범위로 부르셔도 알아듣습니다.</p></div>
         <div class="cap" data-c="2"><h3 class="h-s">읽으시는 대로, 줄이 따라갑니다.</h3><p class="body">낭독을 따라 읽는 줄을 붉게 비춥니다. 되돌아 읽으셔도, 한 절을 건너뛰셔도 다시 찾아갑니다.</p></div>
-        <div class="cap" data-c="3"><h3 class="h-s">"아멘" 하시면, 설교로 이어집니다.</h3><p class="body">설교 제목과 본문이 회중 화면에 오릅니다. 예배는 처음부터 끝까지 기록됩니다.</p></div>
-        <div class="cap" data-c="4"><h3 class="h-s">설교 자료를 말씀하시면, 그 문장이 자막이 됩니다.</h3><p class="body">말씀하시는 해설 문장을 설교 자료 글자 그대로, 읽기 좋게 나눠 띄웁니다. 대지 제목은 이름표로 붙고, 자막은 단상에서 켜고 끕니다.</p></div>
+        <div class="cap" data-c="3"><h3 class="h-s">"아멘" 하시면, 말씀이 화면에 머뭅니다.</h3><p class="body">읽는 줄 표시는 거두고, 읽으신 본문은 회중 화면에 그대로 남습니다. 설명하시는 동안 성도님도 말씀을 함께 보십니다. 예배는 처음부터 끝까지 기록됩니다.</p></div>
+        <div class="cap" data-c="4"><h3 class="h-s">고르신 문장만, 자막이 됩니다.</h3><p class="body">Sermon‑Flow에서 표시해 두신 문장만 회중 화면 아래에 비칩니다. 혼자 보실 메모는 나가지 않고, 자막은 단상에서 켜고 끕니다.</p></div>
       </div>
       <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
     </div>
@@ -599,20 +722,21 @@ footer a:hover{color:var(--fg)}
       <p class="lead" style="margin-top:16px">단추 하나로 녹음과 화면, 촬영이 함께 시작됩니다. 설교 자료가 있으면 제목과 본문도 미리 읽어 둡니다. 아래는 한 교회에 맞춰 제작되어 지금 운영 중인 실제 화면입니다.</p>
     </div>
     <div class="split">
-      <div class="vis rv"><img class="shot" src="img/pastor-start.jpg" alt="Worship-Flow Live 시작 화면: 설교 제목과 본문 말씀이 채워져 있고 예배 시작 단추와 주기도문 단추가 있다" width="2000" height="1250" loading="lazy"></div>
+      <div class="vis rv"><img class="shot" src="img/pastor-start.jpg" alt="Worship-Flow Live 시작 화면: 설교 제목과 본문 말씀이 채워져 있고 예배 시작 · 주기도문 · 기도 촬영 · 찬양만 단추, 그 아래 대기화면 · 촬영 · 스피치뷰 · 촬영 구도 확인 단추, 맨 아래 줄에 준비 상태와 설교자료 적용 표시" width="2000" height="1125" loading="lazy"></div>
       <div class="txt rv d1">
         <h3 class="h-m">예배 시작, 단추 하나.</h3>
-        <p class="body">오늘 설교 제목과 본문이 이미 채워져 있습니다. 누르시면 녹음이 시작되고 조작 화면이 열립니다. 준비가 다 되었는지는 아래 줄에서 한눈에 보입니다.</p>
+        <p class="body">오늘 설교 제목과 본문이 이미 채워져 있습니다. 누르시면 녹음과 촬영이 함께 시작되고 조작 화면이 열립니다. 준비가 다 되었는지, 설교 자료가 들어왔는지는 아래 줄에서 한눈에 보입니다.</p>
         <ul>
           <li>지난 예배 보기: 어떤 말씀이 언제 올랐는지 기록으로</li>
-          <li>주기도문 단추: 오후 사역을 마칠 때는 이것만</li>
-          <li>오늘 설교 내용은 예배 전에 미리 학습해 둡니다</li>
+          <li>주기도문 · 기도 촬영 · 찬양만: 예배가 아닌 순서도 단추 하나로</li>
+          <li>촬영과 스피치뷰는 예배를 시작하시면 저절로 켜집니다</li>
+          <li>Sermon‑Flow로 쓰신 설교는 예배 전에 미리 학습해 둡니다</li>
           <li>예배가 열릴 때는 교회 영상이나 Elovate 인트로로</li>
         </ul>
       </div>
     </div>
     <div class="duo">
-      <div class="d rv"><h4>단상 화면</h4><p>지금 오른 절과 말씀 해설이 한 화면에. 앞절 · 뒷절 · 사도신경 · 교독문 · 주기도문은 손끝 하나로 올리고, 설교 자막은 단추 하나로 켜고 끕니다.</p><img class="shot" src="img/pastor.jpg" alt="Worship-Flow Live 단상 화면: 다니엘 11장 본문에서 지금 읽는 줄이 붉게 표시되고, 옆에 그 절의 말씀 해설" width="2000" height="1250" loading="lazy"></div>
+      <div class="d rv"><h4>단상 화면</h4><p>지금 읽으시는 줄이 붉게 오르고, 읽은 절의 말씀 해설이 옆에 차례로 쌓입니다. 설교안 위로 · 아래로로 스피치뷰를 넘기시고, 말씀 해설 · 자막 · 촬영은 스위치 하나로 켜고 끄십니다. 사도신경 · 교독문 · 주기도문 · 축도는 더보기에 있습니다.</p><img class="shot" src="img/pastor.jpg" alt="Worship-Flow Live 단상 화면: 촬영 중, 다니엘 3장 18절에서 지금 읽는 줄이 붉게 표시되고, 오른쪽에 16절 · 17절 말씀 해설, 아래에 설교안 위로 · 아래로와 성경 구절 단추" width="2000" height="1125" loading="lazy"></div>
       <div class="d rv d1"><h4>예배 전 안내판</h4><p>예배를 기다리는 시간에는 오늘 말씀과 본문, 시계와 날씨 · 미세먼지, 교회 소식과 예배 시간표가 회중 화면을 채웁니다.</p><img class="shot" src="img/wait.jpg" alt="Worship-Flow Live 예배 전 안내판: 오늘 말씀, 본문, 시계, 날씨, 교회 소식" width="2000" height="1125" loading="lazy"></div>
     </div>
   </div>
@@ -624,15 +748,15 @@ footer a:hover{color:var(--fg)}
     <div class="center rv">
       <p class="eyebrow">Speech View</p>
       <h2 class="h-l">목사님 앞에도,<br><span class="grad">말씀이 함께 흐릅니다.</span></h2>
-      <p class="lead" style="margin-top:16px">강단 맞은편에 화면을 하나 더 두시면, 회중이 보는 말씀과 오늘 설교 원고가 목사님 눈높이에서 함께 흐릅니다. 원고를 내려다보지 않으셔도 회중과 눈을 맞추며 말씀을 전하실 수 있습니다.</p>
+      <p class="lead" style="margin-top:16px">강단 맞은편에 화면을 하나 더 두시면, 회중이 보는 말씀과 오늘 설교 원고가 목사님 눈높이에서 함께 흐릅니다. 원고를 내려다보지 않으셔도 회중과 눈을 맞추며 말씀을 전하실 수 있습니다. 지금 한 교회의 강단에서 쓰이고 있습니다.</p>
     </div>
     <div class="duo" style="margin-top:clamp(36px,5vw,60px)">
       <div class="d rv"><h4>읽으실 때는, 회중과 같은 화면</h4><p>봉독하시는 동안에는 회중 화면을 같은 줄, 같은 자리 그대로 비춥니다. 아래 「이어서」에는 다 읽고 바로 이어 말씀하실 원고의 첫머리가 기다립니다.</p><img class="shot" src="img/speech-read.jpg" alt="스피치뷰 낭독 중 화면: 위에 회중 화면과 같은 다니엘 9장 21절 본문, 아래 이어서 띠에 21절 설교 원고 첫머리" width="1920" height="1080" loading="lazy"></div>
-      <div class="d rv d1"><h4>설교하실 때는, 원고가 따라옵니다</h4><p>다 읽으시면 오늘 설교 원고가 쓰신 글자 그대로 펼쳐집니다. 말씀하시는 문장을 밝은 띠가 따라가고 원고는 알아서 넘어갑니다. 맨 위에는 본문 주소와 지금 대지, 시계가 있습니다.</p><img class="shot" src="img/speech-note.jpg" alt="스피치뷰 설교 중 화면: 위 줄에 단 9:21과 대지 제목과 시계, 아래 설교 원고에서 지금 말씀하시는 문장이 밝은 띠로 표시" width="1920" height="1080" loading="lazy"></div>
+      <div class="d rv d1"><h4>설교하실 때는, 원고가 따라옵니다</h4><p>다 읽으신 뒤 「아멘」 하시면 곧바로, 이어 말씀하시면 3초 뒤에 오늘 설교 원고가 쓰신 글자 그대로 펼쳐집니다. 말씀하시는 문장을 밝은 띠가 따라가고 원고는 알아서 넘어갑니다. 맨 위에는 본문 주소와 지금 구분, 시계가 있습니다.</p><img class="shot" src="img/speech-note.jpg" alt="스피치뷰 설교 중 화면: 위 줄에 단 9:21과 구분 제목과 시계, 아래 설교 원고에서 지금 말씀하시는 문장이 밝은 띠로 표시" width="1920" height="1080" loading="lazy"></div>
     </div>
     <div class="wall rv">
       <span class="hi">회중 화면과 같은 줄</span><span class="hi">말씀하시는 문장을 따라가는 띠</span><span class="hi">쓰신 원고 그대로</span>
-      <span>예배 전에는 설교 제목과 본문을 크게</span><span>단상에서 ▲▼로 한 문장씩</span><span>멀리서도 읽히는 큰 글씨</span><span>눈이 편한 어두운 화면</span><span>설치 없이 웹 주소 하나로</span><span>필요한 교회만 켜서</span>
+      <span>「아멘」 하시면 바로 원고로</span><span>옆 칸에 오늘 설교 순서</span><span>마지막에 읽은 구절 주소는 금색으로</span><span>원고의 굵게 · 밑줄 · 형광펜 그대로</span><span>예배 전에는 설교 제목과 본문을 크게</span><span>단상에서 ▲▼로 한 문장씩</span><span>없는 구절은 단상과 함께 알림</span><span>예배를 시작하면 켜지고, 마치면 꺼지는 화면</span><span>어두운 화면 · 밝은 화면</span><span>멀리서도 읽히는 큰 글씨</span><span>설치 없이 웹 주소 하나로</span><span>필요한 교회만 켜서</span>
     </div>
   </div>
 </section>
@@ -701,7 +825,7 @@ footer a:hover{color:var(--fg)}
       <div class="f rv d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div><h4>교독문 · 사도신경 · 주기도문</h4><p>인도자의 빠르기에 맞춰 회중 줄이 넘어갑니다. 함께 드리는 기도문은 한 호흡으로 맞춥니다.</p></div>
       <div class="f rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h4>예배 기록</h4><p>예배 시작과 함께 녹음되고, 마치면 그날의 폴더에 보관됩니다. 어떤 말씀이 언제 올랐는지 기록이 남습니다.</p></div>
       <div class="f rv d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h4>반주기 연동</h4><p>찬송 번호가 반주기로 전해지고, 찬송 시간에는 반주기 화면이 회중 화면에 그대로 오릅니다.</p></div>
-      <div class="f rv d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9L9.5 8z"/></svg></div><h4>설교 제목과 대지</h4><p>본문을 다 읽으시면 설교 제목이 오르고, 대지를 말씀하실 때 그 문장이 띠로 비칩니다.</p></div>
+      <div class="f rv d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9L9.5 8z"/></svg></div><h4>설교 자막은 고르신 문장만</h4><p>회중 화면 아래 자막에는 목사님이 Sermon‑Flow에서 표시해 두신 문장만 비칩니다. 혼자 보실 메모는 나가지 않고, 단상에서 단추 하나로 켜고 끕니다.</p></div>
       <div class="f rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 12h6"/></svg></div><h4>한마디에 순서가 이어집니다</h4><p>「찬송가 1절 부른 후에 장로님 기도하겠습니다」처럼 교회마다 늘 하시는 말을 등록해 두시면, 그 한마디에 화면과 반주가 차례로 준비됩니다. 다섯 번 말씀해 보시면 등록됩니다.</p></div>
       <div class="f rv d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4"/><path d="M3 8h14"/><path d="M17 20l4-4-4-4"/><path d="M21 16H7"/></svg></div><h4>찬양과 예배, 말로 오갑니다</h4><p>「찬양 부르겠습니다」, 「예배 시작하겠습니다」 한마디에 찬양 화면과 예배 화면이 바뀝니다. 찬양만 드리는 날은 「찬양만」 단추로 찬양 화면만 엽니다.</p></div>
       <div class="f rv d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h4>예배 전 점검 · 멀리서 살피기</h4><p>설치 상태와 소리, 촬영을 예배 전에 미리 시험합니다. 예배 중에는 다른 자리에서 진행 상황을 손대지 않고 살펴보실 수 있습니다.</p></div>
@@ -782,26 +906,34 @@ footer a:hover{color:var(--fg)}
   </div>
 </section>
 
-<!-- ===== Sermon-Flow (준비 중) ===== -->
+<!-- ===== Sermon-Flow ===== -->
 <section class="band alt" id="sermon">
   <div class="wrap">
     <div class="center rv">
-      <p class="eyebrow">Sermon‑Flow <span class="soon">준비 중</span></p>
+      <p class="eyebrow">Sermon‑Flow</p>
       <h2 class="h-l">설교를 쓰시면,<br><span class="grad">예배 화면이 함께 준비됩니다.</span></h2>
-      <p class="lead" style="margin-top:18px">설교를 쓰시는 자리와 예배를 드리는 자리가 하나로 이어집니다. 대지와 구절을 넣으며 쓰시면 성경 본문은 개역개정으로 채워지고, 다 쓰신 원고는 단추 하나로 Worship‑Flow Live에 전해져 대지 띠와 설교 자막, 스피치뷰가 그 원고로 준비됩니다.</p>
+      <p class="lead" style="margin-top:18px">설교를 쓰시는 자리와 예배를 드리는 자리가 하나로 이어집니다. 구분과 구절을 넣으며 쓰시면 성경 본문은 개역개정으로 채워지고, 쓰신 구절 옆에는 신앙백과사전의 해설이 펼쳐집니다. 다 쓰신 설교는 예배를 시작할 때 그대로 이어져, 스피치뷰와 고르신 자막이 그 원고로 준비됩니다.</p>
     </div>
-    <div class="vis rv" style="margin-top:clamp(36px,5vw,60px)"><div class="mac lg" style="margin:0 auto"><div class="lid"><div class="scr img"><img src="img/sermon-flow.jpg" alt="Sermon-Flow 설교 작성 화면: 왼쪽 목차, 위에 예배 날짜와 설교 제목과 본문, 서식 도구, 아래 대지와 개역개정 구절과 해설" width="2000" height="1469" loading="lazy"></div></div><div class="hinge"></div><div class="foot"></div></div></div>
-    <p class="capn rv">지금 다듬고 있는 설교 작성 화면입니다. 실제 예배에서 써 보며 완성해 가고 있습니다.</p>
+    <div class="vis rv" style="margin-top:clamp(36px,5vw,60px)"><div class="mac lg" style="margin:0 auto"><div class="lid"><div class="scr img"><img src="img/sermon-flow.jpg" alt="Sermon-Flow 설교 작성 화면: 왼쪽 목차, 다니엘서 강해 3장 원고에 구분과 개역개정 구절, 자막으로 고른 문장, 오른쪽에 18절 해설과 관련 구절" width="2000" height="1250" loading="lazy"></div></div><div class="hinge"></div><div class="foot"></div></div></div>
+    <p class="capn rv">다니엘서 강해 원고를 쓰는 화면입니다. 청록 밑줄은 자막으로 고르신 문장, 노란 칸은 목사님만 보실 메모, 오른쪽은 쓰신 구절의 해설입니다. 실제 예배에서 써 보며 완성해 가고 있습니다.</p>
+    <div class="center rv" style="margin-top:clamp(56px,7vw,88px)">
+      <h3 class="h-m">지난 설교도, 강해도 한눈에.</h3>
+      <p class="lead" style="margin-top:14px">쓰신 설교는 달마다 모여 목록이 됩니다. 제목 아래 구분과 본문, 자막으로 고르신 문장 수가 보이고, 이어 오던 강해는 다음 본문부터 바로 이어 쓰실 수 있습니다.</p>
+    </div>
+    <img class="shot rv" src="img/sermon-list.jpg" alt="Sermon-Flow 설교 목록: 2026년 11월에 쓴 설교 네 편, 다니엘서 강해 묶음과 「다니엘서 강해 이어 쓰기 · 3장 19절부터」 단추, 설교마다 구분 제목과 본문, 자막 문장 수와 예상 설교 시간" width="2000" height="800" loading="lazy" style="max-width:960px;margin:clamp(28px,4vw,40px) auto 0">
+    <div class="wall rv">
+      <span>구절이나 낱말로 지난 설교 찾기</span><span>「다니엘서 강해 이어 쓰기 · 3장 19절부터」</span><span>날짜를 고르시면 예배 이름까지</span><span>원고 분량으로 헤아린 예상 설교 시간</span>
+    </div>
     <div class="feat">
-      <div class="f rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h10M4 18h6"/><path d="M18 14v6M15 17h6"/></svg></div><h4>대지와 구절, 눌러서 넣기</h4><p>줄 머리에서 대지 · 소항목 · 구절을 고르면 됩니다. 구절은 개역개정 본문이 바로 채워지고, 그 아래에 해설을 적습니다.</p></div>
-      <div class="f rv d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20l6-16h2l6 16"/><path d="M8 14h8"/></svg></div><h4>익숙한 서식 그대로</h4><p>굵게 · 밑줄 · 글자색 · 형광펜 · 글자 크기까지, 쓰시던 문서 프로그램처럼 씁니다. 찾기와 바꾸기도 됩니다.</p></div>
-      <div class="f rv d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 12h8"/></svg></div><h4>큰 단추, 쉬운 화면</h4><p>숨은 단축키 대신 눌러서 되는 큰 단추로 만들었습니다. 목차를 누르면 그 대지로 가고, 보기 크기도 키울 수 있습니다.</p></div>
-      <div class="f rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><h4>설교 틀과 설교 목록</h4><p>빈 종이, 세 대지 설교, 본문을 한 절씩 넣는 강해 설교 틀로 시작합니다. 여러 편을 목록에 두고 찾고 엽니다.</p></div>
-      <div class="f rv d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg></div><h4>예전 설교 가져오기</h4><p>쓰시던 원고를 붙여 넣으시면 대지와 구절을 알아보고 정리합니다. 구절 본문은 개역개정으로 다시 받아 오타를 없앱니다.</p></div>
-      <div class="f rv d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg></div><h4>지난 기록으로 되돌리기</h4><p>쓰시는 동안 3분마다 기록이 남습니다. 잘못 지우셨어도 그 때로 바로 되돌리실 수 있습니다.</p></div>
-      <div class="f rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 12l3 3 5-6"/></svg></div><h4>예배 화면 미리 점검</h4><p>회중 화면에 띠로 오를 대지와 글자 수, 구절 순서를 예배 전에 미리 봅니다.</p></div>
-      <div class="f rv d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></div><h4>강단 원고 인쇄 · 설교자 메모</h4><p>글자 크기와 메모 여백을 골라 인쇄합니다. 강단에서 목사님만 보실 메모는 예배 화면에 나가지 않습니다.</p></div>
-      <div class="f rv d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></div><h4>보내기 한 번으로 예배까지</h4><p>다 쓰신 원고는 단추 하나로 예배 화면에 전해집니다. 설교 제목과 본문, 대지가 예배 전에 준비됩니다.</p></div>
+      <div class="f rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h10M4 18h6"/><path d="M18 14v6M15 17h6"/></svg></div><h4>구분과 구절, 쓰면서 바로</h4><p>구분 단추로 설교의 마디를 나누고, "18절"처럼 적으시면 개역개정 본문이 바로 채워집니다. 다음 절과 다음 번호도 이어서 내어 드립니다.</p></div>
+      <div class="f rv d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg></div><h4>쓰신 구절 옆에, 해설</h4><p>본문 사이에 "(히11장6절)"처럼 적으시면 옆 칸에 그 구절과 신앙백과사전의 해설이 펼쳐집니다. 관련 구절은 「넣기」 한 번으로 원고에 들어갑니다.</p></div>
+      <div class="f rv d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></svg></div><h4>없는 구절은 그 자리에서</h4><p>성경에 없는 구절을 적으시면 「아가 2장은 17절까지 있습니다」처럼 바로 알려 드립니다. 설교 목록과 인쇄 전에도 한 번 더 살핍니다.</p></div>
+      <div class="f rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14h10"/><path d="M9 21h6"/></svg></div><h4>자막은 목사님이 고르십니다</h4><p>회중 화면 아래 자막으로 띄울 문장에 단추 하나로 표시해 두시면, 그 문장만 자막으로 나갑니다. 혼자 보실 내용은 나가지 않습니다.</p></div>
+      <div class="f rv d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20l6-16h2l6 16"/><path d="M8 14h8"/></svg></div><h4>익숙한 서식, 큰 단추</h4><p>굵게 · 형광펜 · 글자 크기 · 찾기와 바꾸기 · 되돌리기까지, 숨은 단축키 대신 눈에 보이는 큰 단추로 만들었습니다.</p></div>
+      <div class="f rv d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="11" rx="1.5"/><path d="M6 19h6"/><rect x="17" y="9" width="5" height="11" rx="1.2"/></svg></div><h4>컴퓨터에서도, 태블릿에서도</h4><p>컴퓨터에서 쓰시던 설교를 태블릿에서 이어 쓰실 수 있습니다. 두 곳에서 고치셨어도 하나로 합쳐 드립니다.</p></div>
+      <div class="f rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg></div><h4>지난 기록으로 되돌리기</h4><p>쓰시는 동안 3분마다 기록이 남습니다. 잘못 지우셨어도 그 때로 바로 되돌리실 수 있습니다.</p></div>
+      <div class="f rv d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></div><h4>강단 원고 인쇄 · 설교자 메모</h4><p>메모 여백을 두고 인쇄하시거나 문서 파일로 내려받으실 수 있습니다. 목사님만 보실 메모는 예배 화면에 나가지 않습니다.</p></div>
+      <div class="f rv d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z"/><path d="M9 3v16"/><path d="M15 5v16"/></svg></div><h4>주보 작성</h4><p>종이에 바로 쓰듯 주보를 채우십니다. 주일과 평일 템플릿, A4 양면 접지 인쇄까지 준비하고 있습니다.</p></div>
     </div>
     <p class="note-c rv">설교는 목사님의 몫입니다. Sermon‑Flow는 설교를 대신 써 드리지 않습니다. 목사님이 쓰시는 일을 편하게, 쓰신 말씀이 예배까지 온전히 닿도록 돕습니다.</p>
   </div>
@@ -851,24 +983,6 @@ footer a:hover{color:var(--fg)}
   </div>
 </section>
 
-<!-- ===== 통합 ===== -->
-<section class="band alt" id="platform">
-  <div class="wrap">
-    <div class="center rv">
-      <p class="eyebrow">One Platform</p>
-      <h2 class="h-l">교회의 모든 운영을,<br><span class="grad">Elovate 하나로.</span></h2>
-      <p class="lead" style="margin-top:18px">예배 진행과 설교 영상, 매일 묵상에서 시작해 설교 기록과 검색, 예배 생중계와 온라인 헌금, 성도와 재정과 교적 관리까지. 흩어져 있던 교회의 운영 시스템을 Elovate 하나로 통합해 드립니다.</p>
-    </div>
-    <div class="aio">
-      <div class="col rv"><h4>목사님<small>제공</small></h4><ul><li>예배 진행 자동화</li><li>설교 작성과 준비 보조</li><li>설교 기록과 말씀 보존</li><li>쉬운 온라인 전도</li></ul></div>
-      <div class="hub rv d1"><div class="orb">ELOVATE</div><small>데이터가 저절로 이어집니다.<br>앱을 쓰시는 순간 교적과 출석이 정리됩니다.</small></div>
-      <div class="col m rv d2"><h4>성도<small>누림</small></h4><ul><li>설교 다시 듣기 · 요약 보기</li><li>AI 성경 해설</li><li>모바일 주보 · 공지 받기</li><li>나만의 신앙 기록장</li></ul></div>
-    </div>
-    <div class="aio-tags rv"><span>성도관리</span><span>재정관리</span><span>교적관리</span><span>운영관리</span><span>온라인 새가족</span></div>
-    <p class="body center" style="margin-top:40px">교회에 필요한 것부터, 한 걸음씩 함께 넓혀 갑니다.</p>
-  </div>
-</section>
-
 <!-- ===== 왜 Elovate ===== -->
 <section class="band" id="why">
   <div class="wrap">
@@ -881,7 +995,7 @@ footer a:hover{color:var(--fg)}
       <div class="b hi rv"><p class="k">목사님은<br><span class="grad">말씀에만.</span></p><p>반주기와 회중 화면은 목사님의 음성이 대신 다룹니다. 미디어 봉사자가 없는 주일에도 예배는 평소처럼 흐릅니다.</p></div>
       <div class="b rv d1"><p class="k">주일이 지나도,<br>말씀은 이어집니다.</p><p>매일 아침 묵상 영상과 설교 다시 듣기로, 성도님의 한 주가 말씀으로 채워집니다.</p></div>
       <div class="b rv d2"><p class="k">실제 예배에서<br>다듬었습니다.</p><p>매주 예배를 드리며 되짚었습니다. 되돌아 읽기, 흘려 말한 책 이름, 아멘처럼 들리는 말까지 하나씩 고쳐 왔습니다.</p></div>
-      <div class="b hi rv d3"><p class="k">교회에 맞춰<br><span class="grad">섬깁니다.</span></p><p>교단의 전통, 예배 형태, 교회 규모에 따라 화면과 순서를 맞춥니다. 운영 손길이 부족한 교회는 주보와 교적 업무도 함께 돕습니다.</p></div>
+      <div class="b hi rv d3"><p class="k">교회에 맞춰<br><span class="grad">섬깁니다.</span></p><p>교단의 전통, 예배 형태, 교회 규모에 따라 화면과 순서를 맞춥니다. 운영 손길이 부족한 교회는 주보 작성도 함께 돕습니다.</p></div>
     </div>
   </div>
 </section>
@@ -903,7 +1017,7 @@ footer a:hover{color:var(--fg)}
 <footer>
   <div class="wrap">
     <span>© 2026 ELOVATE · Elohim + Elevate · 하나님의 이름으로 높이다</span>
-    <span class="fc">문의 <a href="tel:010-3793-9144">010-3793-9144</a> · <a href="mailto:hd.kang@elovate.kr">hd.kang@elovate.kr</a></span>
+    <span class="fc">문의 <b>강희동</b> · <a href="tel:010-3793-9144">010-3793-9144</a> · <a href="mailto:hd.kang@elovate.kr">hd.kang@elovate.kr</a></span>
     <span><a href="#top">맨 위로</a></span>
   </div>
 </footer>
@@ -980,8 +1094,13 @@ footer a:hover{color:var(--fg)}
   var micBy = ['당신은 사랑받기 위해 태어난 사람 부르겠습니다','다니엘 3장 16절에서 18절까지 봉독하겠습니다','','아멘'];
   /* 설교 자막: 한 문장을 조각으로 나눠 이어 띄운다(실제 화면은 35자 안팎) — 마이크는 말씀하신 문장 */
   var lk = document.getElementById('liveKey');
-  var capBits = ['건지지 아니하실지라도 섬기겠다는 이 고백은,','결과가 아니라 하나님 자신을 믿는다는 고백입니다.'];
-  var capSaid = '건지지 아니하실지라도 섬기겠다는 이 고백은, 결과가 아니라 하나님 자신을 믿는다는 고백입니다';
+  var capBits = ['건져 주시지 않으셔도 하나님만 섬기겠다는 고백,','이것이 결과를 넘어선 믿음입니다.'];
+  var capSaid = '건져 주시지 않으셔도 하나님만 섬기겠다는 고백, 이것이 결과를 넘어선 믿음입니다';
+  /* 아멘 뒤: 읽는 줄 표시만 거두고 다 읽은 자리(끝 줄)에 그대로 둔다 */
+  function endOff(inner, ls){
+    var last = ls[ls.length-1]; if(!last) return 0;
+    return Math.max(0, Math.min(last.offsetTop - last.offsetHeight*1.25, inner.scrollHeight - inner.parentNode.clientHeight));
+  }
   function capSet(box, i){
     var t = box.querySelector('.txt'); if(t.textContent === capBits[i]) return;
     box.classList.add('swap'); setTimeout(function(){ t.textContent = capBits[i]; box.classList.remove('swap'); }, 350);
@@ -994,7 +1113,7 @@ footer a:hover{color:var(--fg)}
     var seg = p*5.2; var step = Math.min(4, Math.floor(seg));
     if(step!==lastStep){
       lastStep = step;
-      layers.forEach(function(l){ var id = +l.getAttribute('data-l'); l.classList.toggle('show', id===step || (id===1 && step===2) || (id===3 && step===4)); });
+      layers.forEach(function(l){ var id = +l.getAttribute('data-l'); l.classList.toggle('show', id===0 ? step===0 : step>=1); });
       if(lk) lk.classList.toggle('on', step===4);
       if(step!==4) lastB = -1;
       caps.forEach(function(c){ c.classList.toggle('show', +c.getAttribute('data-c')===step); });
@@ -1002,6 +1121,7 @@ footer a:hover{color:var(--fg)}
       if(step<2 || step===3){ if(micText) micText.textContent = micBy[step]; }
       if(step===4 && micText) micText.textContent = capSaid;
       if(step<2){ lns.forEach(function(l){ l.classList.remove('lit'); }); ll.style.transform='none'; lastK=-1; }
+      if(step>=3){ lns.forEach(function(l){ l.classList.remove('lit'); }); ll.style.transform = 'translateY(-'+endOff(ll, lns)+'px)'; lastK=-1; }
     }
     if(step===2 && lns.length){
       var f = Math.min(1, Math.max(0, (seg-2)/1.0));
@@ -1034,12 +1154,13 @@ footer a:hover{color:var(--fg)}
       m.querySelector('q').textContent = st===2 ? lns[0].textContent : st===4 ? capSaid : micBy[st];
       var t = tv0.cloneNode(true);
       [].slice.call(t.querySelectorAll('[id]')).forEach(function(e){ e.removeAttribute('id'); });
-      [].slice.call(t.querySelectorAll('[data-l]')).forEach(function(l){ var id=+l.getAttribute('data-l'); l.classList.toggle('show', id===st || (id===1 && st===2) || (id===3 && st===4)); });
+      [].slice.call(t.querySelectorAll('[data-l]')).forEach(function(l){ var id=+l.getAttribute('data-l'); l.classList.toggle('show', id===0 ? st===0 : st>=1); });
       var tk = t.querySelector('.key'); if(tk){ tk.classList.toggle('on', st===4); tk.querySelector('.txt').textContent = capBits[0]; }
       [].slice.call(t.querySelectorAll('.lit')).forEach(function(e){ e.classList.remove('lit'); });
       var c = caps[st].cloneNode(true); c.className = '';
       sc.appendChild(m); sc.appendChild(t); while(c.firstChild) sc.appendChild(c.firstChild);
       box.appendChild(sc);
+      if(st>=3){ (function(inner){ inner.style.transform = 'translateY(-'+endOff(inner, [].slice.call(inner.querySelectorAll('.ln i')))+'px)'; })(t.querySelector('.vb .in')); }
       if(st===2) readScene(sc);
       if(st===4 && tk && !reduce){ (function(box){ var bi = 0; setInterval(function(){ bi = 1-bi; capSet(box, bi); }, 4000); })(tk); }
     }
@@ -1098,7 +1219,7 @@ footer a:hover{color:var(--fg)}
 
   /* 메뉴: 지금 보고 있는 자리 표시. 제품 타일·맞춤 띠처럼 메뉴에 없는 자리에선 끈다. */
   var navA = [].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
-  var marks = [['top',null],['engine','#engine'],['products',null],['live','#live'],['flow','#flow'],['qt','#qt'],['sermon','#sermon'],['record','#platform'],['custom','#platform'],['platform','#platform'],['why','#why'],['contact','#contact']]
+  var marks = [['top',null],['platform','#platform'],['engine','#engine'],['products',null],['live','#live'],['flow','#flow'],['qt','#qt'],['sermon','#sermon'],['record',null],['custom',null],['why','#why'],['contact','#contact']]
     .map(function(m){ return {el:document.getElementById(m[0]), href:m[1]}; }).filter(function(m){ return m.el; });
   var navTick = false;
   function navSpy(){
