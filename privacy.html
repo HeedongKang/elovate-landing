@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>개인정보처리방침 · ELOVATE</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Elovate 개인정보처리방침 — 설교는 목사님의 기기와 교회가 고른 저장소에만 저장되며, Elovate는 설교와 계정 정보를 받지 않습니다.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* 홈페이지(index.html)와 같은 색·글꼴·내비·푸터. 읽는 문서라 글 폭은 좁게(한 줄 약 40자), 제목은 번호와 함께. */
+:root{
+  --bg:#ffffff; --bg-alt:#f5f5f7; --fg:#1d1d1f; --muted:#6e6e73; --line:rgba(0,0,0,.08);
+  --accent:#6B3FA0; --link:#5b36a3; --soft:#f3effa;
+  --font-body:'Pretendard','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  --font-eng:'Montserrat','Pretendard',sans-serif;
+  --nav-h:48px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+.doc{max-width:800px}
+
+/* 내비 — 홈페이지와 같은 띠. 로고는 합쳐진 한 줄 ELOVATE 그대로 */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h)}
+.emark{display:inline-grid;grid-template-columns:repeat(7,1.07em);row-gap:.07em;font-family:var(--font-eng);font-weight:700;line-height:1.1;text-align:center;color:#3A2268;vertical-align:middle}
+.brand{display:flex;align-items:center}
+.brand .emark{font-size:11px;transform:scale(1.4);transform-origin:0 50%}
+.brand .emark .d{opacity:0}
+.brand .emark .u{transform:translateY(.585em)}
+.brand .emark .l{transform:translateY(-.585em)}
+.nav-links{display:flex;gap:22px;align-items:center;font-size:13px;color:#424245}
+.nav-links a:hover{color:var(--fg)}
+.nav-cta{padding:5px 12px;border-radius:999px;background:var(--accent);color:#fff!important;font-weight:600;font-size:12px}
+
+/* 머리 */
+.head{padding-block:clamp(56px,8vw,96px) clamp(32px,4vw,48px);background:radial-gradient(900px 420px at 50% -20%,rgba(107,63,160,.10),transparent 65%),linear-gradient(180deg,#fbfaff 0%,#ffffff 100%)}
+.eyebrow{font-family:var(--font-eng);font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font-size:clamp(34px,5.4vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:0;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:14px;color:var(--muted)}
+.meta a{color:var(--link);font-weight:600}
+.meta a:hover{text-decoration:underline}
+.lead{margin:24px 0 0;font-size:clamp(17px,2vw,21px);font-weight:500;line-height:1.6;color:#424245;text-wrap:pretty}
+
+/* 요약 네 칸 */
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:clamp(32px,4vw,44px)}
+.sum div{background:var(--bg-alt);border-radius:20px;padding:22px 22px 20px}
+.sum b{display:block;font-size:17px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
+.sum b::before{content:attr(data-n);display:inline-block;min-width:1.6em;font-family:var(--font-eng);color:var(--accent);font-size:13px;letter-spacing:.06em;vertical-align:.12em}
+.sum p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+@media(max-width:600px){.sum{grid-template-columns:1fr}}
+
+/* 본문 */
+.body{padding-block:clamp(24px,4vw,40px) clamp(64px,9vw,110px)}
+section.sec{padding-block:clamp(26px,3.4vw,36px);border-top:1px solid var(--line)}
+section.sec:first-child{border-top:0}
+h2{display:flex;gap:12px;align-items:baseline;font-size:clamp(21px,2.6vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.3;margin:0 0 14px;text-wrap:balance}
+h2 .n{font-family:var(--font-eng);font-size:.62em;font-weight:700;color:var(--accent);letter-spacing:.06em;flex:none}
+.sec h3{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:26px 0 10px;padding-top:20px;border-top:1px dashed var(--line)}
+.sec p,.sec li{font-size:17px;line-height:1.75;color:#333336}
+.sec p{margin:0 0 12px}
+.sec ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.sec li{position:relative;padding-left:18px}
+.sec li::before{content:'';position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.55}
+.sec li b,.sec p b{color:var(--fg);font-weight:700}
+.sec a{color:var(--link);font-weight:600}
+.sec a:hover{text-decoration:underline}
+.sec code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--bg-alt);border-radius:6px;padding:1px 6px}
+.note{margin-top:16px;padding:16px 18px;border-radius:16px;background:var(--soft);font-size:15px!important;line-height:1.65!important;color:#3d2a5c!important}
+.note .en{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+.contact{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:4px 0 14px;font-size:17px}
+.contact dt{color:var(--muted)}
+.contact dd{margin:0;font-weight:600;user-select:all}
+
+/* 영어 */
+.en-band{background:var(--bg-alt);padding-block:clamp(56px,8vw,96px)}
+.en-band h2{font-family:var(--font-eng);letter-spacing:-.01em}
+.en-band .sec{border-top-color:rgba(0,0,0,.07)}
+.en-band .sec p,.en-band .sec li{font-size:16px;line-height:1.7}
+
+footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-block:26px;background:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px}
+footer .fc a,footer .fc b,footer .pv{color:var(--fg);font-weight:600}
+footer a:hover{color:var(--fg)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="emark" role="img" aria-label="ELOVATE"><span class="u">E</span><span class="u">L</span><span class="u">O</span><span class="d">H</span><span class="d">I</span><span class="d">M</span><span></span><span class="d">E</span><span class="d">L</span><span class="d">E</span><span class="l">V</span><span class="l">A</span><span class="l">T</span><span class="l">E</span></span></a>
+    <nav class="nav-links">
+      <a href="./">홈</a>
+      <a class="nav-cta" href="./#contact">도입 문의</a>
+    </nav>
+  </div>
+</header>
+
+<div class="head">
+  <div class="wrap doc">
+    <p class="eyebrow">Privacy</p>
+    <h1>개인정보처리방침</h1>
+    <div class="meta"><span>시행일 2026년 12월 7일</span><a href="#en">English</a></div>
+    <p class="lead">Elovate는 목사님의 설교와 교회의 자료를 맡아 두지 않습니다. 설교는 목사님의 기기와, 교회가 직접 고르고 연결한 저장소에만 저장됩니다. 이 방침은 그 과정에서 어떤 정보가 어디에 머무는지 알려 드립니다.</p>
+    <div class="sum">
+      <div><b data-n="01">받지 않습니다</b><p>Elovate는 설교와 계정 정보를 따로 받거나 모으지 않습니다. 회원가입도, 사용 기록 수집도 없습니다.</p></div>
+      <div><b data-n="02">교회의 저장소에만</b><p>설교와 주보는 목사님의 기기와 교회가 고른 저장소에만 저장됩니다.</p></div>
+      <div><b data-n="03">만든 파일만 다룹니다</b><p>앱은 저장소 안에서 자신이 만든 파일만 다룹니다. 다른 파일은 보지 않습니다.</p></div>
+      <div><b data-n="04">언제든 끊을 수 있습니다</b><p>앱에서 저장소 연결을 바로 해제하실 수 있습니다.</p></div>
+    </div>
+  </div>
+</div>
+
+<main class="body">
+  <div class="wrap doc">
+
+    <section class="sec" id="scope">
+      <h2><span class="n">01</span>적용 범위</h2>
+      <p>이 방침은 Elovate의 설교 작성 프로그램 <b>Sermon‑Flow</b>(컴퓨터·태블릿용 앱)에 적용됩니다.</p>
+    </section>
+
+    <section class="sec" id="collect">
+      <h2><span class="n">02</span>Elovate가 받는 정보</h2>
+      <p>Elovate는 Sermon‑Flow를 쓰시는 분의 개인정보를 Elovate 서버로 받지 않습니다. Sermon‑Flow는 Elovate가 운영하는 서버를 거치지 않으며, 회원가입·광고·사용 통계 수집이 없습니다.</p>
+      <ul>
+        <li>설교 원고, 주보, 메모, 맞춤법의 「맞는 말」 목록 같은 자료는 <b>목사님의 기기 안</b>과 <b>고르신 저장소</b>에만 있습니다.</li>
+        <li>성경 본문 채우기, 신앙백과사전 해설, 맞춤법 검사는 앱 안에서 처리되어 원고가 밖으로 나가지 않습니다.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="storage">
+      <h2><span class="n">03</span>저장소</h2>
+      <p>Sermon‑Flow는 설교를 어디에 둘지 교회가 고르실 수 있습니다. 클라우드 저장소는 앱에서 연결을 허락하신 경우에만 쓰입니다.</p>
+      <ul>
+        <li><b>고를 수 있는 저장소</b> — ① 이 기기 안(인터넷 없이 기기에만 보관) ② 교회의 S3 호환 클라우드 저장 공간 ③ 구글 드라이브입니다.</li>
+        <li><b>쓰는 목적</b> — 설교와 주보 파일을 보관하고, 컴퓨터와 태블릿에서 같은 파일을 이어 쓰실 수 있도록 맞추기 위해서입니다.</li>
+        <li><b>교회의 계정입니다</b> — 클라우드 저장소는 교회가 직접 가입한 계정을 연결하는 것이며, 그 저장소 운영사의 방침에 따라 보관됩니다. Elovate는 그 계정에 접근하지 않습니다.</li>
+        <li><b>만든 파일만 다룹니다</b> — 앱은 저장소 안에서 자신이 만든 파일과 폴더만 읽고 씁니다.</li>
+        <li><b>접속 정보는 기기 안에만</b> — 저장소에 접속하기 위한 정보(인증 토큰, 접근 키)는 그 기기 안에만 보관됩니다. 기기 밖으로 나가지 않으며, Elovate를 포함한 누구에게도 전달되지 않습니다. 앱과 저장소 사이의 통신은 암호화(HTTPS)됩니다.</li>
+        <li><b>제공·판매하지 않습니다</b> — 저장소에서 받은 정보를 제3자에게 제공하거나 판매하지 않고, 광고에 쓰지 않습니다. 문제 해결을 위해 직접 동의하신 경우가 아니면 사람이 열람하지 않습니다.</li>
+      </ul>
+      <h3 id="google">구글 드라이브를 고르신 경우</h3>
+      <p>「구글 드라이브」를 고르시면 구글 로그인 화면이 열리고, 허락하신 경우에만 연결됩니다.</p>
+      <ul>
+        <li><b>요청하는 권한</b> — 앱이 만들었거나 앱으로 여신 파일에만 접근하는 권한(<code>drive.file</code>) 하나입니다. 드라이브의 다른 파일, 사진, 메일, 연락처에는 접근하지 않습니다.</li>
+        <li><b>앱이 다루는 구글 정보</b> — ① 앱이 만든 설교·주보 파일과 폴더 ② 어느 계정과 연결되었는지 앱 화면에 보여 드리기 위한 계정 이름과 메일 주소 ③ 로그인을 유지하기 위한 인증 토큰입니다. 이 정보는 그 기기 안과 교회의 구글 드라이브에만 저장됩니다.</li>
+        <li><b>연결 해제</b> — 앱에서 연결을 끊으시거나, 구글 계정의 <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">연결된 앱 관리 화면</a>에서 Sermon‑Flow의 접근을 해제하실 수 있습니다.</li>
+      </ul>
+      <p class="note">Sermon‑Flow가 구글 API로 받은 정보를 사용하고 다른 앱으로 옮기는 일은 <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API 서비스 사용자 데이터 정책</a>(제한적 사용 요건 포함)을 따릅니다.<span class="en">Sermon‑Flow's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</span></p>
+    </section>
+
+    <section class="sec" id="keep">
+      <h2><span class="n">04</span>보관 기간과 파기</h2>
+      <ul>
+        <li>Elovate가 보관하는 Sermon‑Flow 사용자 정보는 없습니다.</li>
+        <li>앱에서 저장소 연결을 끊거나 앱을 지우시면 그 기기의 접속 정보와 계정 정보가 지워집니다.</li>
+        <li>저장소에 저장된 설교 파일은 교회의 자료이므로 연결을 끊어도 지워지지 않으며, 교회에서 직접 관리하고 삭제하실 수 있습니다.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="rights">
+      <h2><span class="n">05</span>연결 해제와 권리 행사</h2>
+      <ul>
+        <li>앱에서 언제든 저장소 연결을 끊으실 수 있습니다. 구글 드라이브는 구글 계정의 <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">연결된 앱 관리 화면</a>에서도 해제하실 수 있습니다.</li>
+        <li>개인정보의 열람·정정·삭제·처리 정지를 원하시면 아래 메일로 알려 주십시오. Elovate가 보관하는 정보가 없더라도 성실히 안내해 드립니다.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="contact">
+      <h2><span class="n">06</span>개인정보 보호 문의</h2>
+      <dl class="contact">
+        <dt>개인정보 보호책임자</dt><dd>강희동 (ELOVATE)</dd>
+        <dt>메일</dt><dd>elovate.kr@gmail.com</dd>
+      </dl>
+      <p>개인정보 침해에 대한 신고나 상담은 아래 기관에도 하실 수 있습니다.</p>
+      <ul>
+        <li>개인정보침해신고센터 — privacy.kisa.or.kr · 국번 없이 118</li>
+        <li>개인정보분쟁조정위원회 — kopico.go.kr · 1833-6972</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="change">
+      <h2><span class="n">07</span>방침의 변경</h2>
+      <p>이 방침이 바뀌면 이 페이지에 시행일과 함께 알려 드립니다.</p>
+      <p>시행일: 2026년 12월 7일</p>
+    </section>
+
+  </div>
+</main>
+
+<div class="en-band" id="en" lang="en">
+  <div class="wrap doc">
+    <p class="eyebrow">English</p>
+    <h1 style="font-family:var(--font-eng);font-size:clamp(30px,4.4vw,44px)">Privacy Policy</h1>
+    <div class="meta"><span>Effective December 7, 2026</span></div>
+    <div class="body" style="padding-bottom:0">
+      <section class="sec">
+        <h2>Scope</h2>
+        <p>This policy covers <b>Sermon‑Flow</b>, Elovate's sermon-writing app for computers and tablets.</p>
+      </section>
+      <section class="sec">
+        <h2>What Elovate collects</h2>
+        <p>Nothing. Sermon‑Flow does not send your data to any server run by Elovate. There are no accounts, ads or usage analytics. Sermons, bulletins, notes and your spelling word list stay on your device and in the storage you choose. Bible text, commentary and spell checking run inside the app.</p>
+      </section>
+      <section class="sec">
+        <h2>Storage</h2>
+        <ul>
+          <li><b>Your choice</b> — this device only (works offline), your church's own S3-compatible cloud storage, or Google Drive. Cloud storage is used only after you connect it in the app.</li>
+          <li><b>Purpose</b> — to keep your sermons and bulletins and sync them between your computer and tablet.</li>
+          <li><b>Your account</b> — cloud storage is an account your church signs up for and connects; files are kept under that provider's terms. Elovate has no access to it.</li>
+          <li><b>Only its own files</b> — the app reads and writes only the files and folders it created.</li>
+          <li><b>Credentials stay on the device</b> — sign-in tokens and access keys are kept only on your device and are never sent to Elovate or anyone else. All traffic between the app and the storage is encrypted (HTTPS).</li>
+          <li><b>No sharing</b> — we do not sell or share your data, use it for advertising, or let people read it unless you ask us to help with a problem and agree to it.</li>
+        </ul>
+        <h3>If you choose Google Drive</h3>
+        <ul>
+          <li><b>Permission</b> — only the <code>drive.file</code> scope: the app can access only the files it created or that you opened with it. It cannot see your other Drive files, photos, mail or contacts.</li>
+          <li><b>Google data the app handles</b> — the sermon and bulletin files and folders it created; your account name and email address, shown in the app so you know which account is connected; and the sign-in token that keeps you connected. This data stays on your device and in your Google Drive.</li>
+          <li><b>Revoking access</b> — disconnect in the app, or in your <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">Google Account connections</a>.</li>
+        </ul>
+        <p class="note">Sermon‑Flow's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+      </section>
+      <section class="sec">
+        <h2>Retention and deletion</h2>
+        <p>Elovate keeps no Sermon‑Flow user data. Disconnecting storage in the app or uninstalling it removes the credentials and account details from that device. Your sermon files in storage belong to your church and are not deleted when you disconnect.</p>
+      </section>
+      <section class="sec">
+        <h2>Contact</h2>
+        <p>Privacy officer: Heedong Kang (ELOVATE) · <b>elovate.kr@gmail.com</b>. If this policy changes, we will post the update on this page with a new effective date.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 ELOVATE · Elohim + Elevate · 하나님의 이름으로 높이다</span>
+    <span class="fc">개인정보 문의 <a href="mailto:elovate.kr@gmail.com">elovate.kr@gmail.com</a></span>
+    <span><a class="pv" href="privacy.html">개인정보처리방침</a> · <a href="./">홈으로</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
